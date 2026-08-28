@@ -4,7 +4,7 @@ import {
   Contours,
   Dots,
   LiveClock,
-  MuniMark,
+  MuniLogo,
 } from "../components/ui";
 import {
   ArrowRight,
@@ -82,13 +82,13 @@ export default function Setup({ go }: { go: (r: Route) => void }) {
       <aside className="relative lg:w-[42%] shrink-0 bg-cielo-900 text-paper overflow-hidden">
         <Contours className="absolute inset-x-0 bottom-0 h-72 w-full text-cielo-500" />
         <Dots className="absolute right-0 top-0 h-64 w-64 text-cielo-700" />
-        <div className="anim-drift absolute -right-8 top-14 opacity-25">
-          <MuniMark className="w-60 h-60" />
+        <div className="anim-drift absolute -right-10 top-12 opacity-90">
+          <MuniLogo className="w-64 h-64 rounded-full opacity-30" />
         </div>
 
         <div className="relative z-10 flex flex-col justify-between h-full min-h-[320px] p-8 lg:p-12">
           <div className="anim-rise flex items-center gap-4">
-            <MuniMark className="w-14 h-14" />
+            <MuniLogo className="w-14 h-14" />
             <div>
               <p className="font-display font-bold text-2xl leading-tight">Municipalidad de Canela</p>
               <p className="text-xs font-semibold tracking-[0.24em] uppercase text-cielo-300">

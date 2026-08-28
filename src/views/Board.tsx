@@ -20,7 +20,7 @@ import {
   SoundOffIcon,
   SoundOnIcon,
 } from "../components/icons";
-import { Contours, Dots, LiveClock, MuniMark } from "../components/ui";
+import { Contours, Dots, LiveClock, MuniLogo } from "../components/ui";
 
 export default function Board({ go }: { go: (r: Route) => void }) {
   const state = useQueue();
@@ -93,7 +93,7 @@ export default function Board({ go }: { go: (r: Route) => void }) {
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <MuniMark className="w-12 h-12 shrink-0" />
+        <MuniLogo className="w-12 h-12" />
         <div className="min-w-0">
           <h1 className="font-display font-extrabold text-2xl lg:text-3xl leading-tight truncate">
             Pantalla de llamados

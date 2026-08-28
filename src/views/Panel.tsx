@@ -1,6 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Route } from "../App";
 import { pad3, proFrom, type Professional } from "../lib/data";
+import {
+  notifyNewArrival,
+  notifyStatus,
+  notifyTest,
+  requestNotifyPermission,
+  type NotifySupport,
+} from "../lib/notify";
 import {
   callNext,
   computeStats,
@@ -154,6 +161,31 @@ function Workbench({ pro, onChange, go }: { pro: Professional; onChange: () => v
     return () => clearTimeout(id);
   }, [resetArmed]);
 
+  /* ===== avisos de nueva persona en la fila ===== */
+  const [perm, setPerm] = useState<NotifySupport>(() => notifyStatus());
+  const [toasts, setToasts] = useState<{ id: string; n: number; name: string }[]>([]);
+  const knownRef = useRef<Set<string>>(new Set());
+
+  /* al elegir puesto, marcar como conocidas las personas ya en espera */
+  useEffect(() => {
+    knownRef.current = new Set(waitingOf(state, pro.id).map((t) => t.id));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pro.id]);
+
+  /* detectar llegadas nuevas y avisar (pop-up del navegador + aviso interno) */
+  useEffect(() => {
+    const current = waitingOf(state, pro.id);
+    const fresh = current.filter((t) => !knownRef.current.has(t.id));
+    if (!fresh.length) return;
+    current.forEach((t) => knownRef.current.add(t.id));
+    fresh.forEach((t) => {
+      notifyNewArrival(t.n, `${t.name} ${t.last}`, pro.rol);
+      const tid = `${t.id}-${Date.now()}`;
+      setToasts((ts) => [...ts.slice(-2), { id: tid, n: t.n, name: `${t.name} ${t.last}` }]);
+      setTimeout(() => setToasts((ts) => ts.filter((x) => x.id !== tid)), 6500);
+    });
+  }, [state, pro]);
+
   const dayLog = state.tickets
     .filter((t) => t.pro === pro.id && t.status !== "waiting")
     .sort((a, b) => (b.finished ?? b.called ?? 0) - (a.finished ?? a.called ?? 0));
@@ -167,6 +199,35 @@ function Workbench({ pro, onChange, go }: { pro: Professional; onChange: () => v
             <MuniWordmark light />
           </div>
           <div className="flex items-center gap-2">
+            {/* avisos del navegador */}
+            {perm === "granted" ? (
+              <button
+                onClick={() => notifyTest()}
+                title="Los avisos están activos — clic para probar"
+                className="relative inline-flex items-center gap-2 rounded-lg bg-exito-500 hover:bg-exito-600 text-white px-3.5 py-2 text-sm font-bold transition-all active:scale-95"
+              >
+                <BellIcon className="w-4 h-4" />
+                Avisos activos
+                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-naranja-500 border-2 border-cielo-800 anim-blink" />
+              </button>
+            ) : perm === "default" ? (
+              <button
+                onClick={async () => setPerm(await requestNotifyPermission())}
+                title="Reciba un pop-up del navegador cada vez que una persona tome número en su fila"
+                className="inline-flex items-center gap-2 rounded-lg bg-naranja-500 hover:bg-naranja-400 text-cacao-950 px-3.5 py-2 text-sm font-bold transition-all active:scale-95 anim-ring"
+              >
+                <BellIcon className="w-4 h-4" />
+                Activar avisos de llegada
+              </button>
+            ) : perm === "denied" ? (
+              <span
+                title="El navegador bloqueó las notificaciones. Permítalas en el candado de la barra de direcciones."
+                className="inline-flex items-center gap-2 rounded-lg border border-cielo-600 text-cielo-300 px-3.5 py-2 text-sm font-semibold cursor-help"
+              >
+                <BellIcon className="w-4 h-4 opacity-60" />
+                Avisos bloqueados
+              </span>
+            ) : null}
             <button
               onClick={onChange}
               className="rounded-lg border border-cielo-600 text-cielo-200 hover:bg-cielo-700 hover:text-paper px-3.5 py-2 text-sm font-semibold transition-all active:scale-95"
@@ -425,6 +486,25 @@ function Workbench({ pro, onChange, go }: { pro: Professional; onChange: () => v
           )}
         </section>
       </main>
+
+      {/* avisos internos de llegada */}
+      <div className="fixed bottom-5 right-5 z-50 space-y-2 w-80 max-w-[calc(100vw-2.5rem)] pointer-events-none">
+        {toasts.map((t) => (
+          <div
+            key={t.id}
+            className="anim-rise flex items-center gap-3 rounded-xl border-2 border-naranja-300 bg-white shadow-[0_16px_40px_-12px_rgba(24,15,9,0.4)] p-3.5"
+          >
+            <span className="grid place-items-center w-10 h-10 rounded-lg bg-naranja-500 text-cacao-950 shrink-0">
+              <BellIcon className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-display font-bold text-cacao-800 leading-tight">Nueva persona en su fila</p>
+              <p className="text-sm text-cacao-500 truncate">N° {pad3(t.n)} · {t.name}</p>
+            </div>
+            <span className="ml-auto w-2 h-2 rounded-full bg-naranja-500 anim-blink shrink-0" />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

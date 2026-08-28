@@ -32,6 +32,25 @@ export function LiveClock({ light = false, big = false }: { light?: boolean; big
 
 /* ---------- marca ---------- */
 
+/** Logotipo municipal (www.canela.cl): imagen oficial con fallback vectorial */
+export const LOGO_PATH = "/images/logo-canela.svg";
+export const logoAbsoluteUrl = () => `${window.location.origin}${LOGO_PATH}`;
+
+export function MuniLogo({ className = "w-12 h-12" }: { className?: string }) {
+  const [failed, setFailed] = useState(false);
+  return failed ? (
+    <MuniMark className={className} />
+  ) : (
+    <img
+      src={LOGO_PATH}
+      alt="Logotipo de la Ilustre Municipalidad de Canela"
+      className={`${className} rounded-full shrink-0 select-none bg-white`}
+      draggable={false}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export function MuniMark({ className = "w-12 h-12" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
@@ -58,7 +77,7 @@ export function MuniMark({ className = "w-12 h-12" }: { className?: string }) {
 export function MuniWordmark({ light = false, onClick }: { light?: boolean; onClick?: () => void }) {
   return (
     <div className="flex items-center gap-3 min-w-0">
-      <MuniMark className="w-11 h-11 shrink-0" />
+      <MuniLogo className="w-11 h-11" />
       <div className="leading-tight min-w-0">
         <p className={`font-display font-extrabold text-lg truncate ${light ? "text-paper" : "text-cacao-800"}`}>
           Municipalidad de Canela

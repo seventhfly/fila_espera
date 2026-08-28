@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="escena">
+      <circle cx="64" cy="64" r="33"/>
+    </clipPath>
+    <path id="arco-sup" d="M 20,64 A 44,44 0 0 1 108,64" fill="none"/>
+    <path id="arco-inf" d="M 22,64 A 42,42 0 0 0 106,64" fill="none"/>
+  </defs>
+
+  <!-- anillo institucional -->
+  <circle cx="64" cy="64" r="62" fill="#2178bf"/>
+  <circle cx="64" cy="64" r="56" fill="#ffffff"/>
+  <circle cx="64" cy="64" r="36" fill="none" stroke="#2178bf" stroke-width="2.4"/>
+
+  <!-- textos del anillo -->
+  <text font-family="Arial, Helvetica, sans-serif" font-size="10.6" font-weight="700" letter-spacing="2.1" fill="#164f80">
+    <textPath href="#arco-sup" startOffset="50%" text-anchor="middle">MUNICIPALIDAD DE CANELA</textPath>
+  </text>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" letter-spacing="2.4" fill="#f47e2f">
+    <textPath href="#arco-inf" startOffset="50%" text-anchor="middle">· REGIÓN DE COQUIMBO ·</textPath>
+  </text>
+
+  <!-- escena del valle -->
+  <g clip-path="url(#escena)">
+    <rect x="30" y="30" width="68" height="68" fill="#9cd9f7"/>
+    <!-- sol -->
+    <circle cx="64" cy="55" r="10" fill="#f47e2f"/>
+    <g stroke="#f9c995" stroke-width="2.6" stroke-linecap="round">
+      <path d="M64 39v4.6M75.5 43.5l-3.3 3.3M52.5 43.5l3.3 3.3M80 55h-4.6M48 55h4.6"/>
+    </g>
+    <!-- cóndor -->
+    <path d="M45 44q4.5-5 8 0q3.5-5 8 0" fill="none" stroke="#3f2a1d" stroke-width="2" stroke-linecap="round"/>
+    <!-- cordillera -->
+    <path d="M28 76 L46 58 L58 70 L70 56 L82 68 L100 74 L100 100 L28 100 Z" fill="#2178bf"/>
+    <path d="M28 84 L44 72 L58 82 L74 70 L100 82 L100 100 L28 100 Z" fill="#164f80"/>
+    <!-- valle -->
+    <path d="M28 90 Q46 82 64 89 T100 88 L100 100 L28 100 Z" fill="#f9c995"/>
+    <path d="M28 95 Q50 90 70 95 T100 94 L100 100 L28 100 Z" fill="#f47e2f" opacity="0.55"/>
+  </g>
+</svg>
