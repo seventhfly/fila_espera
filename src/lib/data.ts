@@ -8,7 +8,20 @@ export interface Professional {
   office: string;
 }
 
-export const PROFESSIONALS: Professional[] = [
+export const ICON_CHOICES = [
+  "hands",
+  "registry",
+  "mind",
+  "scale",
+  "home",
+  "elder",
+  "access",
+  "coins",
+  "woman",
+  "spark",
+] as const;
+
+export const DEFAULT_PROFESSIONALS: Professional[] = [
   {
     id: "asistente-social",
     nombre: "Carolina Rojas Miranda",
@@ -101,7 +114,17 @@ export const PROFESSIONALS: Professional[] = [
   },
 ];
 
-export const proById = (id: string): Professional =>
-  PROFESSIONALS.find((p) => p.id === id) ?? PROFESSIONALS[0];
+export const DELETED_PRO: Professional = {
+  id: "eliminado",
+  nombre: "—",
+  rol: "Puesto no disponible",
+  short: "—",
+  funcion: "Este puesto fue eliminado del sistema",
+  icon: "spark",
+  office: "—",
+};
+
+export const proFrom = (list: Professional[], id: string): Professional =>
+  list.find((p) => p.id === id) ?? DELETED_PRO;
 
 export const pad3 = (n: number): string => String(n).padStart(3, "0");

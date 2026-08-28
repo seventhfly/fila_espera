@@ -4,33 +4,63 @@
   --font-display: "Bricolage Grotesque", "Instrument Sans", sans-serif;
   --font-body: "Instrument Sans", system-ui, sans-serif;
 
-  --color-paper: #f2f6f1;
-  --color-ink: #0e1d18;
+  /* Paleta institucional Canela */
+  --color-paper: #faf5ec;
+  --color-ink: #251810;
 
-  --color-pine-50: #edf4ef;
-  --color-pine-100: #dce8e0;
-  --color-pine-200: #c0d6c8;
-  --color-pine-300: #96b8a4;
-  --color-pine-400: #67967e;
-  --color-pine-500: #3f7a5f;
-  --color-pine-600: #22604b;
-  --color-pine-700: #174e3d;
-  --color-pine-800: #113c30;
-  --color-pine-900: #0c2c24;
-  --color-pine-950: #071f19;
+  /* azul institucional #2178bf */
+  --color-cielo-50: #eff7fc;
+  --color-cielo-100: #dcedf9;
+  --color-cielo-200: #bfe0f6;
+  --color-cielo-300: #9cd9f7;
+  --color-cielo-400: #57a8e0;
+  --color-cielo-500: #2178bf;
+  --color-cielo-600: #1b64a1;
+  --color-cielo-700: #164f80;
+  --color-cielo-800: #123e64;
+  --color-cielo-900: #0d2c47;
+  --color-cielo-950: #081d30;
 
-  --color-sun-100: #fdf0d9;
-  --color-sun-200: #fadfae;
-  --color-sun-300: #f6c97c;
-  --color-sun-400: #f0b457;
-  --color-sun-500: #e9a13b;
-  --color-sun-600: #d1871f;
-  --color-sun-700: #a96812;
+  /* café tierra #3f2a1d */
+  --color-cacao-50: #f7f1ed;
+  --color-cacao-100: #ede1d8;
+  --color-cacao-200: #d8c2b2;
+  --color-cacao-300: #b89a84;
+  --color-cacao-400: #8d6a50;
+  --color-cacao-500: #67492f;
+  --color-cacao-600: #523626;
+  --color-cacao-700: #3f2a1d;
+  --color-cacao-800: #322118;
+  --color-cacao-900: #251810;
+  --color-cacao-950: #180f09;
 
-  --color-clay-100: #f7ded5;
-  --color-clay-500: #c2472e;
-  --color-clay-600: #a83a24;
-  --color-clay-700: #8c2f1d;
+  /* durazno claro #f9c995 */
+  --color-durazno-50: #fdf7ef;
+  --color-durazno-100: #fbedd9;
+  --color-durazno-200: #f9c995;
+  --color-durazno-300: #f4b271;
+  --color-durazno-400: #ef9f52;
+
+  /* naranja atención #f47e2f */
+  --color-naranja-50: #fef4eb;
+  --color-naranja-100: #fde4d0;
+  --color-naranja-200: #fbc8a2;
+  --color-naranja-300: #f8a768;
+  --color-naranja-400: #f69043;
+  --color-naranja-500: #f47e2f;
+  --color-naranja-600: #e2641b;
+  --color-naranja-700: #b94e12;
+  --color-naranja-800: #903c10;
+  --color-naranja-900: #6d2e0e;
+
+  /* colores funcionales */
+  --color-exito-100: #e2f0e6;
+  --color-exito-500: #3f8f5f;
+  --color-exito-600: #337a4f;
+  --color-peligro-100: #f9e4e0;
+  --color-peligro-500: #c73a2b;
+  --color-peligro-600: #a72f22;
+  --color-peligro-700: #8a271c;
 }
 
 html {
@@ -75,16 +105,12 @@ body {
   40%, 60% { transform: translateX(6px); }
 }
 @keyframes ring-flash {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(233, 161, 59, 0); }
-  50% { box-shadow: 0 0 0 8px rgba(233, 161, 59, 0.35); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 126, 47, 0); }
+  50% { box-shadow: 0 0 0 8px rgba(244, 126, 47, 0.35); }
 }
 @keyframes drift {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -14px, 0); }
-}
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
 }
 
 .anim-rise { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -96,7 +122,11 @@ body {
 .anim-ring { animation: ring-flash 1.6s ease-in-out infinite; }
 .anim-drift { animation: drift 9s ease-in-out infinite; }
 
-/* staggered entrance helper */
+@media (min-width: 640px) {
+  .sm-anim-pop { animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+}
+
+/* entrada escalonada */
 .stagger > * { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .stagger > *:nth-child(1) { animation-delay: 0.02s; }
 .stagger > *:nth-child(2) { animation-delay: 0.06s; }
@@ -108,15 +138,17 @@ body {
 .stagger > *:nth-child(8) { animation-delay: 0.3s; }
 .stagger > *:nth-child(9) { animation-delay: 0.34s; }
 .stagger > *:nth-child(10) { animation-delay: 0.38s; }
+.stagger > *:nth-child(11) { animation-delay: 0.42s; }
+.stagger > *:nth-child(12) { animation-delay: 0.46s; }
 
-::selection { background: var(--color-sun-300); color: var(--color-pine-950); }
+::selection { background: var(--color-durazno-200); color: var(--color-cacao-900); }
 
 *:focus-visible {
-  outline: 3px solid var(--color-sun-500);
+  outline: 3px solid var(--color-naranja-500);
   outline-offset: 2px;
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--color-pine-200); border-radius: 8px; }
-.dark-scroll::-webkit-scrollbar-thumb { background: var(--color-pine-700); }
+::-webkit-scrollbar-thumb { background: var(--color-cielo-200); border-radius: 8px; }
+.dark-scroll::-webkit-scrollbar-thumb { background: var(--color-cacao-600); }

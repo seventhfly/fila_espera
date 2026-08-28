@@ -1,86 +1,111 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { GearIcon } from "./icons";
 
-/* reloj que se actualiza solo */
-export function useNow(intervalMs = 1000) {
-  const [now, setNow] = useState(() => Date.now());
+/* ---------- tiempo ---------- */
+
+export function useNow(interval = 1000) {
+  const [now, setNow] = useState(Date.now());
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), intervalMs);
+    const id = setInterval(() => setNow(Date.now()), interval);
     return () => clearInterval(id);
-  }, [intervalMs]);
+  }, [interval]);
   return now;
 }
 
-/* marca de la municipalidad: sol sobre los cerros de Canela */
-export function MuniMark({ className = "w-12 h-12" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <circle cx="32" cy="25" r="8.5" fill="currentColor" opacity="0.9" />
-      <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-        <path d="M32 9v4M45.5 14.5l-2.8 2.8M18.5 14.5l2.8 2.8M49 27h-4M15 27h4" />
-      </g>
-      <path d="M8 44l11-9 8 6 9-8 12 10v1H8Z" fill="currentColor" opacity="0.85" />
-      <path d="M14 50c6-3 12-3 18 0s12 3 18 0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function MuniWordmark({ light = false }: { light?: boolean }) {
-  return (
-    <div className="flex items-center gap-3">
-      <MuniMark className={`w-11 h-11 ${light ? "text-sun-400" : "text-pine-700"}`} />
-      <div className="leading-tight">
-        <p className={`font-display font-bold text-lg ${light ? "text-paper" : "text-pine-900"}`}>
-          Municipalidad de Canela
-        </p>
-        <p className={`text-[11px] font-semibold tracking-[0.22em] uppercase ${light ? "text-pine-200" : "text-pine-500"}`}>
-          Dirección de Desarrollo Social
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/* reloj grande en vivo */
 export function LiveClock({ light = false, big = false }: { light?: boolean; big?: boolean }) {
   const now = useNow(1000);
   const d = new Date(now);
-  const time = d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  const date = d
-    .toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
-    .replace(/^./, (c) => c.toUpperCase());
   return (
-    <div className={big ? "text-right" : "text-right"}>
-      <p className={`tnum font-display font-extrabold leading-none ${big ? "text-6xl" : "text-3xl"} ${light ? "text-paper" : "text-pine-900"}`}>
-        {time}
+    <div className={`text-right ${light ? "text-durazno-200" : "text-cacao-700"}`}>
+      <p className={`tnum font-display font-extrabold leading-none ${big ? "text-3xl" : "text-2xl"}`}>
+        {d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })}
+        <span className={`text-sm font-bold align-top ml-1 ${light ? "text-cielo-300" : "text-naranja-600"}`}>
+          {d.toLocaleTimeString("es-CL", { second: "2-digit" }).slice(-2)}
+        </span>
       </p>
-      <p className={`mt-1 text-sm font-medium ${light ? "text-pine-200" : "text-pine-500"}`}>{date}</p>
+      <p className={`text-[11px] font-semibold uppercase tracking-wider mt-1 ${light ? "text-cacao-300" : "text-cacao-400"}`}>
+        {d.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" })}
+      </p>
     </div>
   );
 }
 
-/* cerros en contorno, fondo ambiental */
+/* ---------- marca ---------- */
+
+export function MuniMark({ className = "w-12 h-12" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <defs>
+        <clipPath id="mm-clip">
+          <rect x="2" y="2" width="60" height="60" rx="15" />
+        </clipPath>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="15" fill="#123e64" />
+      <g clipPath="url(#mm-clip)">
+        <circle cx="32" cy="23" r="8" fill="#f47e2f" />
+        <g stroke="#f9c995" strokeWidth="2.4" strokeLinecap="round">
+          <path d="M32 8.5v3.2M44.2 13.5l-2.3 2.3M19.8 13.5l2.3 2.3M47.5 23h-3.2M16.5 23h3.2" />
+        </g>
+        <path d="M2 47 20 30l15 13 11-9 16 13v17H2V47Z" fill="#3f2a1d" />
+        <path d="M2 55l15-11 14 9 14-8 17 11v8H2v-9Z" fill="#523626" />
+        <path d="M2 60q14-4 30 0t30-1v5H2v-4Z" fill="#9cd9f7" />
+      </g>
+      <rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="#2178bf" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function MuniWordmark({ light = false, onClick }: { light?: boolean; onClick?: () => void }) {
+  return (
+    <div className="flex items-center gap-3 min-w-0">
+      <MuniMark className="w-11 h-11 shrink-0" />
+      <div className="leading-tight min-w-0">
+        <p className={`font-display font-extrabold text-lg truncate ${light ? "text-paper" : "text-cacao-800"}`}>
+          Municipalidad de Canela
+        </p>
+        <p className={`text-[11px] font-bold tracking-[0.18em] uppercase truncate ${light ? "text-cielo-300" : "text-cielo-600"}`}>
+          Desarrollo Social
+        </p>
+      </div>
+      {onClick && (
+        <button
+          onClick={onClick}
+          title="Configuración de pantalla"
+          className={`ml-2 grid place-items-center w-9 h-9 rounded-lg border transition-all active:scale-90 shrink-0 ${
+            light
+              ? "border-cacao-600 text-cacao-300 hover:text-durazno-200 hover:border-cacao-400"
+              : "border-cacao-200 text-cacao-400 hover:text-cielo-600 hover:border-cielo-300"
+          }`}
+        >
+          <GearIcon className="w-5 h-5" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* ---------- decorativos ---------- */
+
 export function Contours({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 1200 400" preserveAspectRatio="none" className={className} aria-hidden>
-      <g fill="none" strokeWidth="1.6" strokeLinecap="round">
-        <path d="M-20 330 Q 180 210 380 290 T 780 270 T 1220 310" stroke="currentColor" opacity="0.35" />
-        <path d="M-20 360 Q 200 260 400 330 T 820 310 T 1220 350" stroke="currentColor" opacity="0.25" />
-        <path d="M-20 290 Q 160 170 360 250 T 740 230 T 1220 280" stroke="currentColor" opacity="0.2" />
-        <path d="M-20 250 Q 220 140 430 210 T 860 190 T 1220 240" stroke="currentColor" opacity="0.13" />
-        <path d="M-20 210 Q 260 110 480 170 T 900 150 T 1220 200" stroke="currentColor" opacity="0.08" />
+    <svg viewBox="0 0 800 300" preserveAspectRatio="none" className={className} aria-hidden>
+      <g fill="none" stroke="currentColor" strokeWidth="1.4">
+        <path d="M-10 260 Q 140 150 300 220 T 610 200 T 820 240" />
+        <path d="M-10 225 Q 150 120 310 185 T 620 165 T 820 205" opacity=".75" />
+        <path d="M-10 190 Q 160 90 320 150 T 630 130 T 820 170" opacity=".55" />
+        <path d="M-10 155 Q 170 60 330 115 T 640 95 T 820 135" opacity=".4" />
+        <path d="M-10 120 Q 180 30 340 80 T 650 62 T 820 100" opacity=".28" />
       </g>
     </svg>
   );
 }
 
-/* puntos de textura ambiental */
 export function Dots({ className = "" }: { className?: string }) {
   return (
     <svg className={className} aria-hidden>
       <defs>
         <pattern id="dotgrid" width="26" height="26" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.6" fill="currentColor" />
+          <circle cx="2" cy="2" r="2" fill="currentColor" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill="url(#dotgrid)" />
@@ -88,17 +113,64 @@ export function Dots({ className = "" }: { className?: string }) {
   );
 }
 
-export function StatusBadge({ status }: { status: "waiting" | "serving" | "done" | "missed" }) {
-  const map = {
-    waiting: { label: "En espera", cls: "bg-sun-100 text-sun-700 border-sun-300", dot: "bg-sun-500" },
-    serving: { label: "Atendiendo", cls: "bg-pine-100 text-pine-700 border-pine-300", dot: "bg-pine-500 anim-blink" },
-    done: { label: "Atendido", cls: "bg-pine-50 text-pine-600 border-pine-200", dot: "bg-pine-400" },
-    missed: { label: "No asistió", cls: "bg-clay-100 text-clay-700 border-clay-500/40", dot: "bg-clay-500" },
-  }[status];
+/* ---------- controles ---------- */
+
+export function Switch({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${map.cls}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${map.dot}`} />
-      {map.label}
-    </span>
+    <button
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className={`relative w-14 h-8 rounded-full transition-colors duration-300 shrink-0 ${
+        checked ? "bg-exito-500" : "bg-cacao-200"
+      }`}
+    >
+      <span
+        className={`absolute top-1 w-6 h-6 rounded-full bg-white shadow-md transition-all duration-300 ${
+          checked ? "left-7" : "left-1"
+        }`}
+      />
+    </button>
+  );
+}
+
+export function SettingRow({
+  icon,
+  title,
+  desc,
+  checked,
+  onChange,
+}: {
+  icon: ReactNode;
+  title: string;
+  desc: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <div
+      className={`flex items-center gap-4 rounded-xl border-2 p-4 transition-colors duration-300 ${
+        checked ? "border-exito-500/40 bg-exito-100/40" : "border-cacao-100 bg-white"
+      }`}
+    >
+      <span
+        className={`grid place-items-center w-12 h-12 rounded-lg shrink-0 transition-colors ${
+          checked ? "bg-exito-500 text-white" : "bg-cielo-100 text-cielo-600"
+        }`}
+      >
+        {icon}
+      </span>
+      <div className="flex-1 min-w-0">
+        <p className="font-display font-bold text-cacao-800 leading-tight">{title}</p>
+        <p className="text-sm text-cacao-400 mt-0.5">{desc}</p>
+      </div>
+      <Switch checked={checked} onChange={onChange} />
+    </div>
   );
 }
